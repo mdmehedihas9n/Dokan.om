@@ -1,0 +1,23 @@
+{
+  "name": "page-object-model",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:dokan": "playwright test tests/dokan",
+    "test:cook-habibi": "playwright test tests/dokan/cook-habibi.spec.js",
+    "test:cook-habibi:headed": "playwright test tests/dokan/cook-habibi.spec.js --headed",
+    "test:headed": "playwright test tests/dokan --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "@types/node": "^26.2.0"
+  }
+}

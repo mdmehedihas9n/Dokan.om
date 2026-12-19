@@ -1,0 +1,47 @@
+Test Case ID,Module / Feature,Test Scenario,Preconditions,Test Steps,Test Data,Expected Result,Automation File,Priority,Last Observed Status
+TC-BDC-01,Bangladesh Corridor / Checkout,Login first -> Bangladesh Corridor -> Search Cement (Qty 2) -> BD Checkout -> Complete Order,"Valid customer account (customer@gmail.com) with Dokan Points balance; Cement product in stock","1. Open https://dokan.om/ and log in with valid credentials
+2. Open Bangladesh Corridor Store (/shop/seller-test-shop-239)
+3. Search 'Cement' in header search bar
+4. Open 'Cement' (/product/bd-construction-cement)
+5. Increase quantity to 2
+6. Click Buy Now -> Proceed to Checkout (modal) -> Proceed to Checkout (/cart)
+7. Select saved Bangladesh address (Dhaka) or fill BD address
+8. Select Delivery Type (Carrier) & Standard Delivery
+9. Verify Order Summary Total amount (OMR)
+10. Tick 'I agree to the' checkbox
+11. Click Complete Order","Email: customer@gmail.com; Password: 12345678; Product: Cement; Qty: 2; Country: Bangladesh; City: Dhaka; Delivery: Carrier (ID 1)","Order is submitted successfully and page navigates away from /checkout to confirmation",tests/dokan/bd-corridor-cement-purchase.spec.js,P0 - Critical,Passed (41.8s)
+TC-AUTH-01,Authentication,Navigate to Login page and verify login form,Site https://dokan.om is reachable,"1. Open homepage
+2. Click Login / My Account link
+3. Verify URL and login form controls",URL: /users/login,URL matches /users/login; Welcome back heading and email/password/Sign in visible,tests/dokan/auth.spec.js,P1 - High,Passed (4.2s)
+TC-AUTH-02,Authentication,Fill Login form fields without submitting,On /users/login page,"1. Open /users/login
+2. Fill email, password, and check Remember Me","Email: sqa@gmail.com; Password: Test@12345!; Remember: true",Entered email/password values match and Remember Me is checked,tests/dokan/auth.spec.js,P2 - Medium,Passed (479ms)
+TC-AUTH-03,Authentication,Navigate to Registration page and display registration form,Site https://dokan.om is reachable,"1. Open homepage
+2. Click Login / My Account -> Create Account
+3. Verify registration form controls",URL: /users/registration,Create your account heading and all registration fields are visible,tests/dokan/auth.spec.js,P1 - High,Passed (3.7s)
+TC-AUTH-04,Authentication,Fill Registration form fields and accept terms,On /users/registration page,"1. Open /users/registration
+2. Fill Full Name, Email, Password, Confirm Password
+3. Check terms checkbox","Name: Mehedi Hasan; Email: mehedi.test@example.com",All inputs retain values and terms checkbox is checked,tests/dokan/auth.spec.js,P2 - Medium,Passed (597ms)
+TC-AUTH-05,Authentication,Live Login with environment credentials,DOKAN_EMAIL and DOKAN_PASSWORD env vars set,"1. Open /users/login
+2. Submit valid email and password",Env: DOKAN_EMAIL / DOKAN_PASSWORD,User is authenticated and redirected away from /users/login,tests/dokan/auth.spec.js,P1 - High,Skipped (env unset)
+TC-HOME-01,Home Page,Load homepage and verify title and navigation links,Site https://dokan.om is reachable,"1. Open https://dokan.om/
+2. Verify title, search box, Login link, Shop link, Cart badge",URL: /,Title contains Dokan and primary header controls are visible,tests/dokan/home.spec.js,P1 - High,Passed (2.4s)
+TC-SHP-01,Cart Page,Display empty cart message when cart has no items,Fresh empty cart session,"1. Open /cart
+2. Verify empty cart heading",URL: /cart,Heading 'Your Cart is empty' is visible,tests/dokan/shop.spec.js,P2 - Medium,Passed (1.7s)
+TC-SHP-02,Shop / Product,Open product from shop listing and verify product controls,At least 1 product listed in /search,"1. Open /search
+2. Click first product card
+3. Verify title, Add to cart, Buy Now",URL: /search,Navigates to /product/* and Buy Now & Add to cart are visible,tests/dokan/shop.spec.js,P1 - High,Passed (4.2s)
+TC-SHP-03,Shop / Checkout,Open bd-corridor-jute-tote product and fill checkout,Product bd-corridor-jute-tote published on dokan.om,"1. Open /product/bd-corridor-jute-tote
+2. Buy Now -> Cart -> Checkout
+3. Fill shipping, agree to terms, open login modal",Slug: bd-corridor-jute-tote,Navigates to /checkout and enables Complete Order,tests/dokan/shop.spec.js,P2 - Medium,Failed (product returned 404 on 2026-12-17)
+TC-VC-01,Search & Purchase,Login first -> Search Visitor Chair (ZY 2039) -> Buy -> Checkout,Valid customer credentials in env or spec,"1. Login on /users/login
+2. Search 'Visitor Chair (ZY 2039)' from home
+3. Open product -> Buy Now -> Cart -> Checkout
+4. Fill shipping and agree to terms",Product: Visitor Chair (ZY 2039); Country: Oman,Logs in and completes checkout form with I agree checked,tests/dokan/visitor-chair-purchase.spec.js,P1 - High,Needs valid credentials (m@gmail.com failed login)
+TC-CH-01,Cook Habibi,Open Cook Habibi page and verify dishes and navigation,Cook Habibi service live on dokan.om,"1. Open /cook-habibi
+2. Verify heading, Cooks/Orders/Vouchers links, dish count",URL: /cook-habibi,Cook Habibi page loads with dish count > 0,tests/dokan/cook-habibi.spec.js,P1 - High,Passed (3.5s)
+TC-CH-02,Cook Habibi,Scenario 1: Select dish first -> click Order -> redirect to Login,Fresh logged-out session,"1. Open /cook-habibi and select first dish
+2. Select Instant, Delivery, Qty +1
+3. Click Order",Type: instant; Fulfil: delivery; Qty: 2,Guest user redirects to /users/login (completes order if env creds set),tests/dokan/cook-habibi.spec.js,P1 - High,Passed (7.2s)
+TC-CH-03,Cook Habibi,Scenario 2: Login first -> Select Cook Habibi dish -> Complete Order,DOKAN_EMAIL and DOKAN_PASSWORD env vars set,"1. Login on /users/login
+2. Open /cook-habibi and select first dish
+3. Place order and wait for /cook-habibi/orders",Env: DOKAN_EMAIL / DOKAN_PASSWORD,Order submits and navigates to /cook-habibi/orders,tests/dokan/cook-habibi.spec.js,P1 - High,Skipped (env unset)
